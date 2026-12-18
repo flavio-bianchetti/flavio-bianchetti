@@ -20,6 +20,11 @@ Desenvolvo e mantenho os produtos da [Bianchetti](https://bianchetti.com.br):
 
 Os repositórios desses produtos são privados. Os projetos públicos daqui são, em boa parte, da minha formação na Trybe (2021–2022) e estão arquivados.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flavio-bianchetti/flavio-bianchetti/output/snake-dark.svg">
+  <img alt="Cobrinha dourada percorrendo o gráfico de contribuições" src="https://raw.githubusercontent.com/flavio-bianchetti/flavio-bianchetti/output/snake-light.svg">
+</picture>
+
 ### Contato
 
 [bianchetti.com.br](https://bianchetti.com.br/#contato) · [LinkedIn](https://www.linkedin.com/in/flaviobianchetti)
