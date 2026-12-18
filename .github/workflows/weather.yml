@@ -1,0 +1,27 @@
+name: Cena com o tempo atual
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    steps:
+      # Versões fixadas pelo commit (actions/checkout v7.0.1, ghaction-github-pages v5.1.0).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Escolher a cena pelo tempo em Barbacena
+        run: bash scene/pick.sh
+
+      - name: Publicar no ramo scene
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856
+        with:
+          target_branch: scene
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
