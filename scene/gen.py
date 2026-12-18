@@ -7,6 +7,7 @@ Gera scene-sol.svg, scene-nublado.svg, scene-chuva.svg e scene-noite.svg.
 import os
 import sys
 
+WALL = ('#6E8A6B', '#4F654D')
 W, H, SCALE = 160, 90, 5
 
 PAL = {
@@ -18,6 +19,7 @@ PAL = {
     'P': '#34343F', 'p': '#2A2A33',            # calça
     # cachorro caramelo
     'D': '#D58D42', 'd': '#A8692C', 'X': '#F1E4CC', 'n': '#2A1B12', 'k': '#6B3E18',
+    'e': '#9A5A22', 'R': '#C0392B', 'Z': '#F2C14E',
     # nuvens / sol / lua
     'C': '#FFFFFF', 'c': '#DCE6EE', 'g': '#9AA4AE', 'q': '#7D8791',
     'Y': '#FFD95A', 'y': '#FFB938', 'M': '#F2EBC9',
@@ -64,15 +66,15 @@ HEAD = [
 ]
 
 DOG = [
-    "....dd.........................",
-    "...dDDd.......ddDDDDDDdd.......",
-    "..dDDDDd...dDDDDDDDDDDDDDd.....",
-    ".dDDDDDDd.dDDDDDDDDDDDDDDDDd...",
-    "dDDkkDDDDdDDDDDDDDDDDDDDDDDDd..",
-    "nDDDDDDDDDDDDDDDDDDDDDDDDDDDDd.",
-    "dDDDDDDDDDDDDDDDDDDDDDDDDDDDDd.",
-    ".XXXXXDDDDDDDDDDDDDDDDDDDDDDd..",
-    "XXXXXXXXddDDDDDDDDDDDDDDDDDd...",
+    "...dDDDd..........................",
+    "..dDDDDDd.......ddDDDDDDdd........",
+    "XXDDnnDDee....dDDDDDDDDDDDDd......",
+    "nXXDDDDeeeRdDDDDDDDDDDDDDDDDDd....",
+    "XXXXDDDeeeRDDDDDDDDDDDDDDDDDDDd...",
+    ".XXXDDDDeeRDDDDDDDDDDDDDDDDDDDDd..",
+    "..XXXDDDDZRDDDDDDDDDDDDDDDDDDDDd..",
+    ".XXXXXXDDDDDDDDDDDDDDDDDDdXXDDd...",
+    "XXXXXXXXXddDDDDDDDDDDDDDdXXXXd....",
 ]
 TAIL = [
     "..dd",
@@ -214,7 +216,7 @@ def scene(weather):
     night = weather == 'noite'
     p = []
     # parede, rodapé e chão
-    p.append(rect(0, 0, W, 72, '#2B2219') + rect(0, 70, W, 2, '#1E1711'))
+    p.append(rect(0, 0, W, 72, WALL[0]) + rect(0, 70, W, 2, WALL[1]))
     p.append(rect(0, 72, W, 18, '#3D2F23') + rect(0, 79, W, 1, '#35291E') + rect(0, 86, W, 1, '#35291E'))
     p.append(window(weather))
     # quadro com a Órbita
@@ -223,6 +225,22 @@ def scene(weather):
              '<circle cx="65" cy="15" r="4.5"/></g>'
              + runs(['BB.', 'B.B', 'BB.', 'B.B', 'BB.'], 64, 13, {'B': '#F1E4CC'})
              + rect(68, 12, 1, 1, '#E7CB82'))
+    # porta-retrato da família: Flávio, esposa, filha, filho e o cachorro
+    FP = {'H': '#3B3A41', 'G': '#26262B', 'S': '#E2B48C', 'T': '#2F5D7C', 'L': '#BFE3EE', 'P': '#34343F',
+          'h': '#5A3A22', 'V': '#B0476A', 'k': '#2B2A2E', 'O': '#4E8F52', 'U': '#7A5A8C',
+          'D': '#D58D42', 'R': '#C0392B', 'n': '#2A1B12', 'm': '#B5615A',
+          'e': '#9A5A22', 'X': '#F1E4CC', 'Z': '#F2C14E'}
+    p.append(rect(76, 4, 38, 20, '#6E4C2F') + rect(77, 5, 36, 18, '#EDE6D8'))
+    p.append(rect(78, 6, 34, 10, '#9CCBEA') + rect(78, 16, 34, 6, '#7DAF6B'))
+    p.append(runs([".HHHHH.", ".HHHHH.", ".HSSSH.", ".GLGLG.", ".SSSSS.", ".SSmSS.", "..SSS..",
+                   "TTTTTTT", "TTTTTTT", "TTTTTTT", "TTTTTTT", "TTTTTTT", "TTTTTTT"], 78, 9, FP))
+    p.append(runs([".hhhhh.", "hhhhhhh", "hSSSSSh", "hSnSnSh", "hSSSSSh", "hSSmSSh", "hhSSShh",
+                   "VVVVVVV", "VVVVVVV", "VVVVVVV", "VVVVVVV", "VVVVVVV", "VVVVVVV"], 85, 9, FP))
+    p.append(runs([".hhhhhR", "hhhhhhh", "hSSSSSh", "hSnSnSh", "hSSmSSh", ".hSSSh.",
+                   "UUUUUUU", "UUUUUUU", "UUUUUUU", "UUUUUUU"], 92, 12, FP))
+    p.append(runs([".kkkkk.", ".kkkkk.", ".SSSSS.", ".SnSnS.", ".SSmSS.", "..SSS..",
+                   "OOOOOOO", "OOOOOOO", "OOOOOOO", "OOOOOOO"], 99, 12, FP))
+    p.append(runs(["ee..ee", "eDDDDe", "DnDDnD", "DDXXDD", "DXnnXD", "DXXXXD", "RRZRRR", "DDDDDD"], 106, 14, FP))
     # prateleira com livros
     p.append(rect(140, 24, 18, 2, '#7D5735'))
     books = [(141, 4, 10, '#7A3B3B'), (143, 3, 9, '#2F5D7C'), (146, 4, 11, '#C9A54E'),
@@ -233,8 +251,8 @@ def scene(weather):
     # caminha e cachorro
     p.append(rect(13, 73, 40, 6, '#6A3232') + rect(12, 74, 42, 5, '#6A3232'))
     p.append(rect(15, 76, 36, 4, '#C9A99A'))
-    p.append(f'<g class="breath">{runs(DOG, 17, 68)}</g>')
-    p.append(f'<g class="tail">{runs(TAIL, 46, 72)}</g>')
+    p.append(f'<g class="breath">{runs(DOG, 16, 68)}</g>')
+    p.append(f'<g class="tail">{runs(TAIL, 47, 72)}</g>')
     p.append(rect(11, 79, 44, 7, '#8A4242') + rect(12, 86, 42, 1, '#6A3232') + rect(12, 79, 42, 1, '#A55252'))
     p.append('<g class="zz" fill="#F1E4CC">' + runs(['ZZZ', '..Z', '.Z.', 'Z..', 'ZZZ'], 20, 62, {'Z': '#F1E4CC'}) + '</g>')
     # mesa
