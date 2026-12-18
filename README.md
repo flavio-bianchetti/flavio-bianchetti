@@ -2,7 +2,7 @@
 
 Desenvolvedor de software em Barbacena, Minas Gerais. Gosto de levar uma ideia do código até a produção e de cuidar dela depois que está no ar.
 
-<img alt="Cena em pixel art: programando com café, o cachorro dormindo ao lado e a janela mostrando o tempo agora em Barbacena" src="https://raw.githubusercontent.com/flavio-bianchetti/flavio-bianchetti/scene/scene.svg" width="100%">
+<img align="right" width="400" alt="Cena em pixel art: programando com café, o cachorro dormindo ao lado e a janela mostrando o tempo agora em Barbacena" src="https://raw.githubusercontent.com/flavio-bianchetti/flavio-bianchetti/scene/scene.svg">
 
 ### Onde atuo
 
