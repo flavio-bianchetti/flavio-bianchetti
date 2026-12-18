@@ -20,7 +20,7 @@ Desenvolvo e mantenho os produtos da [Bianchetti](https://bianchetti.com.br):
 - [**Trade X**](https://bianchetti.com.br/trade-x): panorama do mercado cripto, comparado ao CDI.
 - [**Nectar X**](https://bianchetti.com.br/nectar-x): filtro de tráfego com honeypot que barra ataques antes da aplicação.
 
-Os repositórios desses produtos são privados. Os projetos públicos daqui são, em boa parte, da minha formação na Trybe (2021–2022) e estão arquivados.
+Os repositórios desses produtos são privados.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flavio-bianchetti/flavio-bianchetti/output/snake-dark.svg">
